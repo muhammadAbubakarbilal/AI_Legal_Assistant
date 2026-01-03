@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Legal Assistant | Pakistani Law Guidance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #1a2a6c 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="90" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 i {
+            margin-right: 15px;
+            color: #ffd700;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0 40px;
+        }
+
+        .feature {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(26, 42, 108, 0.1);
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(26, 42, 108, 0.2);
+        }
+
+        .feature i {
+            font-size: 3em;
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .input-section {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #1a2a6c;
+            font-size: 1.2em;
+        }
+
+        .input-group label i {
+            margin-right: 10px;
+            color: #b21f1f;
+        }
+
+        .input-group input[type="text"] {
+            width: 100%;
+            max-width: 700px;
+            padding: 18px 25px;
+            border: 3px solid #1a2a6c;
+            border-radius: 50px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            outline: none;
+        }
+
+        .input-group input[type="text"]:focus {
+            border-color: #b21f1f;
+            background: white;
+            box-shadow: 0 0 25px rgba(178, 31, 31, 0.2);
+        }
+
+        .examples {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border: 2px solid #dee2e6;
+        }
+
+        .examples h4 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .example-queries {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .example-query {
+            background: linear-gradient(135deg, #1a2a6c 0%, #3a56c8 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(26, 42, 108, 0.2);
+        }
+
+        .example-query:hover {
+            background: linear-gradient(135deg, #b21f1f 0%, #d9534f 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(178, 31, 31, 0.3);
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #856404;
+            font-size: 0.9em;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 100%);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+            box-shadow: 0 8px 25px rgba(26, 42, 108, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(26, 42, 108, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .submit-btn i {
+            margin-right: 10px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1a2a6c;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .result {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border-left: 6px solid #1a2a6c;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .result h3 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .result h3 i {
+            margin-right: 10px;
+            color: #b21f1f;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a2a6c 0%, #3a56c8 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1em;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .sections-container h4 {
+            color: #b21f1f;
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+
+        .sections-container h4 i {
+            margin-right: 10px;
+        }
+
+        .section {
+            margin: 20px 0;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            border-left: 5px solid #b21f1f;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(178, 31, 31, 0.15);
+        }
+
+        .section-header {
+            font-weight: 700;
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-header span:first-child {
+            flex: 1;
+        }
+
+        .similarity-score {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .response-text {
+            line-height: 1.8;
+            color: #333;
+            margin: 25px 0;
+            font-size: 1.1em;
+        }
+
+        .response-text strong {
+            color: #1a2a6c;
+        }
+
+        .disclaimer {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffeaa7;
+            border-radius: 12px;
+            font-size: 1em;
+            color: #856404;
+            font-weight: 500;
+        }
+
+        .disclaimer i {
+            margin-right: 10px;
+            color: #d35400;
+        }
+
+        .error {
+            color: #721c24;
+            background: linear-gradient(135deg, #f8d7da 0%, #f1b0b7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #e74c3c;
+            font-weight: 500;
+        }
+
+        .error i {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .header p {
+                font-size: 1.1em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .example-queries {
+                flex-direction: column;
+            }
+
+            .example-query {
+                margin: 5px 0;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .similarity-score {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .input-group input[type="text"] {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+
+            .submit-btn {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-gavel"></i> AI Legal Assistant</h1>
+            <p>Expert guidance on Pakistani laws and legal procedures with AI-powered analysis</p>
+        </div>
+
+        <div class="content">
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Pakistani Law Expertise</h3>
+                    <p>Access to PPC, CrPC, CPC and other Pakistani legal codes</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-search"></i>
+                    <h3>AI-Powered Search</h3>
+                    <p>Find relevant legal sections using advanced semantic analysis</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Step-by-Step Guidance</h3>
+                    <p>Clear explanations of legal procedures and next steps</p>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="query"><i class="fas fa-question-circle"></i> Your Legal Query</label>
+                    <input type="text" id="query" placeholder="e.g., What are the penalties for theft in Pakistan?">
+                </div>
+
+                <div class="examples">
+                    <h4><i class="fas fa-lightbulb"></i> Try these example queries:</h4>
+                    <div class="example-queries">
+                        <span class="example-query"
+                            onclick="setQuery('What are the penalties for theft in Pakistan?')">Theft Penalties</span>
+                        <span class="example-query"
+                            onclick="setQuery('How to file for divorce under Pakistani law?')">Divorce Procedure</span>
+                        <span class="example-query" onclick="setQuery('What are property rights in Pakistan?')">Property Rights</span>
+                        <span class="example-query"
+                            onclick="setQuery('What is the punishment for murder under PPC?')">Criminal Law</span>
+                    </div>
+                    <div class="note">
+                        <strong>Note:</strong> I can only answer questions about Pakistani legal matters.
+                        Please ask about criminal law, civil law, family law, or legal procedures.
+                    </div>
+                </div>
+
+                <button class="submit-btn" onclick="submitQuery()" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Get Legal Guidance
+                </button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p><i class="fas fa-cog fa-spin"></i> Analyzing your query and searching legal database...</p>
+            </div>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function setQuery(query) {
+            document.getElementById('query').value = query;
+        }
+
+        async function submitQuery() {
+            const query = document.getElementById('query').value;
+            if (!query) {
+                alert('Please enter a legal query');
+                return;
+            }
+
+            // Show loading and disable button
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result').innerHTML = '';
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            try {
+                const response = await fetch('/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ query: query, top_k: 5 })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Create result HTML
+                let resultHtml = `
+                    <div class="result">
+                        <h3><i class="fas fa-file-alt"></i> Query: "${data.query}"</h3>
+                        <div class="category-badge">${data.category}</div>
+                        
+                        <div class="sections-container">
+                            <h4><i class="fas fa-book"></i> Relevant Legal Sections:</h4>
+                `;
+
+                if (data.top_sections.length > 0) {
+                    data.top_sections.forEach((section, index) => {
+                        resultHtml += `
+                            <div class="section">
+                                <div class="section-header">
+                                    <span>${section.section_id} (${section.category})</span>
+                                    <span class="similarity-score">${(section.similarity_score * 100).toFixed(2)}% match</span>
+                                </div>
+                                <p>${section.content}</p>
+                            </div>
+                        `;
+                    });
+                } else {
+                    resultHtml += `<p>No relevant legal sections found. ${data.response}</p>`;
+                }
+
+                resultHtml += `
+                        </div>
+                        
+                        <h4><i class="fas fa-comments"></i> Legal Guidance:</h4>
+                        <div class="response-text">${data.response.replace(/\n/g, '<br>')}</div>
+                        
+                        <div class="disclaimer">
+                            <i class="fas fa-exclamation-triangle"></i> ${data.disclaimer}
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('result').innerHTML = resultHtml;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <div class="error">
+                        <i class="fas fa-exclamation-circle"></i> <strong>Error:</strong> ${error.message}. Please try again.
+                    </div>
+                `;
+            } finally {
+                // Hide loading and re-enable button
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-paper-plane"></i> Get Legal Guidance';
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('query').addEventListener('keypress', function (event) {
+            if (event.key === 'Enter') {
+                submitQuery();
+            }
+        });
+    </script>
+</body>
+
+</html>
